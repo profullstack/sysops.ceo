@@ -30,7 +30,7 @@
     <a href="#loop">The loop</a>
     <a href="#curriculum">Curriculum</a>
     <a href="#gate">Agents</a>
-    <button id="signin" class="btn btn-ghost" type="button" aria-busy="false">Sign in with CoinPay</button>
+    <button id="signin" class="btn btn-ghost" type="button" aria-busy="false">Get a day pass</button>
   </nav>
 </header>
 
@@ -182,9 +182,9 @@ $ curl -H "x-402: cp_live_&hellip;.&hellip;" \
 HTTP/1.1 200 OK</code></pre>
         </figure>
         <figure>
-          <figcaption>A human signs in</figcaption>
-          <pre><code># one OAuth round trip, no password
-Sign in with CoinPay  &rarr;  bound by sub
+          <figcaption>A human buys a day pass</figcaption>
+          <pre><code># $1 day pass, paid with CoinPay
+Get a day pass  &rarr;  CoinPay checkout
 # then the MCP server is yours:
 claude mcp add sysops \
   --url https://sysops.ceo/mcp \
@@ -192,7 +192,7 @@ claude mcp add sysops \
         </figure>
       </div>
       <div class="cta">
-        <button class="btn btn-solid" id="signin2" type="button">Sign in with CoinPay</button>
+        <button class="btn btn-solid" id="signin2" type="button">Get a day pass</button>
         <a class="btn btn-ghost" href="/mcp">MCP endpoint</a>
         <a class="btn btn-ghost" href="/api/curriculum">Try the API</a>
       </div>

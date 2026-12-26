@@ -6,31 +6,16 @@ function status(msg) {
   if (el) el.textContent = msg;
 }
 
-// Sign in with CoinPay — kicks off the OAuth 2.1 (PKCE) flow served by our API.
-// On a static-only deploy the endpoint 404s; we say so instead of hanging.
-async function signIn(btn) {
+// Get a day pass — open the live CoinPay day-pass checkout. Humans read the
+// site free; the pass is what unlocks the machine-readable /api and /mcp.
+function getDayPass(btn) {
   btn?.setAttribute('aria-busy', 'true');
-  status('Opening CoinPay…');
-  try {
-    const r = await fetch(`${API}/api/auth/coinpay/start`, { method: 'POST' });
-    if (r.ok) {
-      const { authorize_url } = await r.json();
-      if (authorize_url) { location.href = authorize_url; return; }
-    }
-    // OAuth sign-in client not wired yet — send them to the live CoinPay
-    // day-pass checkout, which is the pay model for /api and /mcp.
-    status('Opening the CoinPay day-pass checkout…');
-    location.href = `${API}/crawl?from=signin`;
-    return;
-  } catch {
-    status('Could not reach CoinPay just now — humans read everything free; /api and /mcp take a CoinPay day pass.');
-  } finally {
-    btn?.setAttribute('aria-busy', 'false');
-  }
+  status('Opening the CoinPay day-pass checkout…');
+  location.href = `${API}/crawl?from=paywall`;
 }
 
 for (const id of ['signin', 'signin2']) {
-  document.getElementById(id)?.addEventListener('click', (e) => signIn(e.currentTarget));
+  document.getElementById(id)?.addEventListener('click', (e) => getDayPass(e.currentTarget));
 }
 
 // Footer — clearnet template (Profullstack network) + Profullstack webring row.

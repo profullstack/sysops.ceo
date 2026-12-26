@@ -1,0 +1,12 @@
+{
+  "name": "Fleet SysOps — sysops.ceo",
+  "short_name": "SysOps",
+  "description": "Teach yourself fleet sysops: one human running a fleet of AI agents in prod.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090d",
+  "theme_color": "#07090d",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

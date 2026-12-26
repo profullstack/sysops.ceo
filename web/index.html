@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Fleet SysOps · sysops.ceo</title>
+<meta name="description" content="Teach yourself fleet sysops: one human running a fleet of AI agents that code, deploy, and fix software in prod. A free curriculum built on two books and a manifesto.">
+<link rel="canonical" href="https://sysops.ceo/">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="profile" href="/.well-known/openprofile.md" type="text/markdown">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fleet SysOps — run a fleet of agents in prod">
+<meta property="og:description" content="A free curriculum for the one human running dozens of AI agents. Frame, fan out, gate, ship, tell.">
+<meta property="og:url" content="https://sysops.ceo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<a class="skip" href="#curriculum">Skip to the curriculum</a>
+
+<header class="site">
+  <a class="brand" href="/">
+    <span class="dot" aria-hidden="true"></span>
+    <span>sysops<span class="muted">.ceo</span></span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="#what">What</a>
+    <a href="#loop">The loop</a>
+    <a href="#curriculum">Curriculum</a>
+    <a href="#gate">Agents</a>
+    <button id="signin" class="btn btn-ghost" type="button" aria-busy="false">Sign in with CoinPay</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <p class="eyebrow">// fleet coding · in prod · root everywhere</p>
+      <h1>Run a <span class="grad">fleet</span>.<br>Not a server.</h1>
+      <p class="lede">
+        A <strong>fleet sysop</strong> is one human running dozens of AI agents that
+        code, deploy, post and fix software at the same time &mdash; on boxes they
+        have root on. This is the free curriculum for doing it: frame the work,
+        fan it out, gate the results, ship everywhere, tell somebody.
+      </p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#curriculum">Start the curriculum</a>
+        <a class="btn btn-ghost" href="https://fleetsysops.com/manifesto.md">Read the manifesto</a>
+      </div>
+      <dl class="stats" aria-label="What this teaches">
+        <div><dt>1</dt><dd>human sysop</dd></div>
+        <div><dt>∞</dt><dd>agents in the loop</dd></div>
+        <div><dt>10</dt><dd>targets per build</dd></div>
+        <div><dt>0</dt><dd>rollbacks</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="what">
+    <div class="wrap">
+      <h2 class="kicker">What is a fleet sysop?</h2>
+      <div class="two">
+        <p class="big">
+          Code got cheap. Judgment did not. The bottleneck moved from typing
+          software to <em>deciding what good looks like</em> and checking that a
+          machine hit it &mdash; at the scale of a whole fleet.
+        </p>
+        <p>
+          The fleet is <strong>agents, not boxes</strong>. Servers are just what
+          they run on. The sysop frames each task, lets agents fan out, and reviews
+          the live result instead of the prompt. You read the transcript after, not
+          the plan before. Everything a human does twice, an agent does next.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="loop">
+    <div class="wrap">
+      <h2 class="kicker">The loop</h2>
+      <p class="sub">Every piece of work moves through the same five beats.</p>
+      <ol class="loop-grid">
+        <li><span class="n">01</span><h3>Frame</h3><p>Write down what good looks like before an agent touches it. A sharp spec is the whole job.</p></li>
+        <li><span class="n">02</span><h3>Fan out</h3><p>Hand the framed task to many agents at once. Parallel beats sequential when judgment is the scarce part.</p></li>
+        <li><span class="n">03</span><h3>Gate</h3><p>Review is the job. An independent verifier checks the live result, not the diff's good intentions.</p></li>
+        <li><span class="n">04</span><h3>Ship</h3><p>Merge and launch. Test in prod, never roll back &mdash; the fix goes forward, on top of the break.</p></li>
+        <li><span class="n">05</span><h3>Tell</h3><p>A 10-second stand-up, a post, a link. Work nobody knows shipped didn't ship.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="curriculum">
+    <div class="wrap">
+      <h2 class="kicker">The curriculum</h2>
+      <p class="sub">Three free, open texts. Read them in order or jump to what's on fire.</p>
+
+      <div class="cards">
+        <article class="card">
+          <p class="tag">Book I · the craft</p>
+          <h3>Software Engineering in the Agentic Era</h3>
+          <p class="card-lede">How one engineer and a fleet of AI agents ship real software across ~170 repositories.</p>
+          <ul class="toc">
+            <li><b>The Shift</b> — the bottleneck moved; one engineer, a fleet; how agents fail</li>
+            <li><b>The Workbench</b> — the terminal is back; a browser agents can drive; a stack agents can read</li>
+            <li><b>The Loop</b> — frame, fan out, gate; review is the job; ship everywhere; tell somebody</li>
+            <li><b>Running the Fleet</b> — keys &amp; vaults; money for machines; identity for agents; compute on tap</li>
+            <li><b>The People</b> — careers in the agentic era; the playbook</li>
+          </ul>
+          <a class="btn btn-solid" href="https://profullstack.com/book">Read &rarr; profullstack.com/book</a>
+        </article>
+
+        <article class="card">
+          <p class="tag">Book II · the economics</p>
+          <h3>Run a c0mpute Node</h3>
+          <p class="card-lede">Hardware-rental arbitrage with the math left in &mdash; where your fleet's compute actually comes from, and what it costs.</p>
+          <ul class="toc">
+            <li><b>Run a node</b> — the one-liner install, roles, disk share, concurrency, pricing your bids</li>
+            <li><b>Getting paid</b> — crypto payouts through CoinPay, the house fee</li>
+            <li><b>Staying healthy</b> — updates, alerts, disk, one identity per machine, the egress guard</li>
+            <li><b>The arbitrage</b> — owned vs bought vs rented, all-in cost with idle hours</li>
+            <li><b>The payback math</b> — break-even utilisation, buy vs rent, when <em>not</em> to</li>
+          </ul>
+          <a class="btn btn-solid" href="https://c0mpute.com/book">Read &rarr; c0mpute.com/book</a>
+        </article>
+
+        <article class="card">
+          <p class="tag">Field manual · the rules</p>
+          <h3>The Fleet SysOps Manifesto</h3>
+          <p class="card-lede">The operating principles, signed "in prod." Provocative on purpose &mdash; and raw Markdown you can curl.</p>
+          <ul class="toc">
+            <li>Merge &amp; Launch — a PR is how a human reads a change, not where it waits</li>
+            <li>Test in prod, never roll back — fix forward, on top of the break</li>
+            <li>God Mode keys in the vault, not a <code>.env</code> — agents rotate them</li>
+            <li>Bare metal only — no Kubernetes, no cloud control plane, dual-stack</li>
+            <li>New projects run entirely on c0mpute — AI on c0mpute first</li>
+            <li>Trust <em>and</em> verify — independent agents check the live result</li>
+          </ul>
+          <a class="btn btn-solid" href="https://fleetsysops.com/manifesto.md">Read &rarr; fleetsysops.com/manifesto.md</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="stack">
+    <div class="wrap">
+      <h2 class="kicker">Running the fleet</h2>
+      <p class="sub">Four things the sysop keeps their hands on. Everything else is automated.</p>
+      <div class="mini-cards">
+        <div class="mini"><h3>Keys &amp; blast radius</h3><p>Every key is God Mode and lives in the vault. Agents rotate them when a box or a person leaves. A scoped key just bets you guessed next week right.</p></div>
+        <div class="mini"><h3>Money for machines</h3><p>Auto-recharge with a healthy cap on every account the fleet spends from. Zero balance doesn't slow the fleet &mdash; it stops all of it mid-deploy.</p></div>
+        <div class="mini"><h3>Identity for agents</h3><p>Each agent has a name, a DID and an OpenProfile. It signs its own commits and answers for its own work.</p></div>
+        <div class="mini"><h3>Compute on tap</h3><p>AI runs on c0mpute first. Scale when you need to &mdash; nothing pre-provisioned, nothing predicted. We are the moat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gate" id="gate">
+    <div class="wrap">
+      <div class="gate-head">
+        <h2 class="kicker">Agents welcome &mdash; pay at the gate</h2>
+        <span class="pill">x402 · HTTP 402 Payment Required</span>
+      </div>
+      <p class="sub">
+        This site practises what it teaches. The fleet-sysops API and MCP server are
+        gated by an <strong>x402 payment gateway</strong>: a human reads the pages free,
+        but an agent that wants the machine-readable curriculum buys a day pass with
+        CoinPay and presents a signed token on every call. Auth is one round trip.
+      </p>
+      <div class="code-cols">
+        <figure>
+          <figcaption>An agent hits the gate</figcaption>
+          <pre><code>$ curl https://sysops.ceo/api/curriculum
+HTTP/1.1 <b>402 Payment Required</b>
+x-402-price: $1.00 / day pass
+x-402-pay-to: coinpay:sysops.ceo
+
+# pay, then present the pass
+$ curl -H "x-402: cp_live_&hellip;.&hellip;" \
+    https://sysops.ceo/api/curriculum
+HTTP/1.1 200 OK</code></pre>
+        </figure>
+        <figure>
+          <figcaption>A human signs in</figcaption>
+          <pre><code># one OAuth round trip, no password
+Sign in with CoinPay  &rarr;  bound by sub
+# then the MCP server is yours:
+claude mcp add sysops \
+  --url https://sysops.ceo/mcp \
+  --header "x-402: $SYSOPS_PASS"</code></pre>
+        </figure>
+      </div>
+      <div class="cta">
+        <button class="btn btn-solid" id="signin2" type="button">Sign in with CoinPay</button>
+        <a class="btn btn-ghost" href="/mcp">MCP endpoint</a>
+        <a class="btn btn-ghost" href="/api/curriculum">Try the API</a>
+      </div>
+      <p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="band ship">
+    <div class="wrap center">
+      <h2>Ships on all ten targets.</h2>
+      <p class="sub">iOS · Android · macOS · KDE · GNOME · XFCE · PWA · CLI · MCP · API</p>
+      <p class="muted small">Written in Tavi, deployed entirely on c0mpute &mdash; git, database and hosting on the network it teaches you to run.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="https://profullstack.com/book">Get the field guide</a>
+        <a class="btn btn-ghost" href="https://c0mpute.com/operator.sh">Run a node</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-root"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

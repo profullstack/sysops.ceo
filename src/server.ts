@@ -22,7 +22,7 @@ const PORT = Number(env("PORT") || 8402);
 const gateway = createGateway({
   siteUrl: SITE_URL,
   siteName: "Fleet SysOps",
-  coinpay: { apiKey: env("COINPAY_X402_KEY") },
+  coinpay: { apiKey: env("COINPAY_X402_KEY") || env("COINPAY_API_KEY") },
   payTo: env("X402_PAY_TO") || env("CRAWL_PAY_TO"),
   contact: "mailto:sysop@sysops.ceo",
   openPaths: ["/", "/app.css", "/app.js", "/manifest.webmanifest", "/icons/"],
@@ -53,6 +53,24 @@ app.get("/api/curriculum/:module", async (c) => {
   if (gateConfigured && !(await hasPass(req))) return paymentRequired(c.req.path);
   const mod = curriculum().modules.find((m) => m.id === c.req.param("module"));
   return mod ? c.json(mod) : c.json({ error: "not_found" }, 404);
+});
+
+// --- MCP: tool manifest + connect info (gated like the API) --------------
+const MCP_TOOLS = [
+  { name: "curriculum", description: "The whole Fleet SysOps curriculum as JSON." },
+  { name: "list_modules", description: "List the curriculum modules." },
+  { name: "get_module", description: "One module and its lessons by id (loop|fleet|economics)." },
+  { name: "books", description: "The three source texts and where to read them." },
+];
+app.get("/mcp", async (c) => {
+  const req = c.req.raw as Request;
+  if (gateConfigured && !(await hasPass(req))) return paymentRequired("/mcp");
+  return c.json({
+    name: "sysops-ceo",
+    description: "Fleet SysOps curriculum as MCP tools.",
+    transport: { stdio: "npx -y @profullstack/sysops-ceo mcp" },
+    tools: MCP_TOOLS,
+  });
 });
 
 // --- human sign-in: CoinPay OAuth 2.1 (PKCE) start -----------------------

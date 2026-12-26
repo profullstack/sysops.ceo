@@ -34,31 +34,38 @@ export async function hasPass(req: Request): Promise<boolean> {
   }
 }
 
-/** A 402 with an x402 offer the agent can pay, plus a human-readable hint. */
+/** A 402: an on-chain x402 offer when a payTo is set, and always the CoinPay
+ *  hosted-checkout buy URL so a buyer can pay without an on-chain wallet. */
 export function paymentRequired(resource: string): Response {
-  const offer = buildOffer({
-    payTo: PAY_TO || "0x0000000000000000000000000000000000000000",
-    priceCents: PRICE_CENTS,
-    resource: `${SITE_URL}${resource}`,
-    description: "Fleet SysOps curriculum — day pass",
-  });
   const headers = new Headers({
     "content-type": "application/json",
     "cache-control": "no-store",
-    "x-402": paymentRequiredHeader(offer, { url: `${SITE_URL}${resource}` }),
     "x-402-pay-to": PAY_TO || "coinpay:sysops.ceo",
     "x-402-price": `$${(PRICE_CENTS / 100).toFixed(2)} / day pass`,
   });
+  let offer: unknown = null;
+  if (PAY_TO) {
+    offer = buildOffer({
+      payTo: PAY_TO,
+      priceCents: PRICE_CENTS,
+      resource: `${SITE_URL}${resource}`,
+      description: "Fleet SysOps curriculum — day pass",
+    });
+    headers.set("x-402", paymentRequiredHeader(offer as any, { url: `${SITE_URL}${resource}` }));
+  }
   return new Response(
     JSON.stringify({
       error: "payment_required",
       message:
-        "This machine-readable endpoint needs a day pass. Humans read everything free at https://sysops.ceo/. Pay the x402 offer, then present the token in the x-402 header.",
+        "This machine-readable endpoint needs a day pass. Humans read everything free at https://sysops.ceo/. Buy a $1 day pass with CoinPay, then present the token in the x-402 header.",
       buy: `${SITE_URL}/crawl`,
+      price: `$${(PRICE_CENTS / 100).toFixed(2)} / day`,
       offer,
     }),
     { status: 402, headers },
   );
 }
 
-export const gateConfigured = Boolean(SECRET && PAY_TO);
+// The gate is live once we can sign/verify passes — CoinPay's key does both,
+// and the CoinPay hosted checkout sells the pass even without an on-chain payTo.
+export const gateConfigured = Boolean(SECRET);

@@ -17,13 +17,13 @@ async function signIn(btn) {
       const { authorize_url } = await r.json();
       if (authorize_url) { location.href = authorize_url; return; }
     }
-    if (r.status === 402) {
-      status('402 — buy a day pass, then present the x-402 token. See the Agents section.');
-    } else {
-      status('Auth API not reachable here yet — the x402 gateway serves /api and /mcp. Humans can read everything free.');
-    }
+    // OAuth sign-in client not wired yet — send them to the live CoinPay
+    // day-pass checkout, which is the pay model for /api and /mcp.
+    status('Opening the CoinPay day-pass checkout…');
+    location.href = `${API}/crawl?from=signin`;
+    return;
   } catch {
-    status('Auth API not reachable here yet — the x402 gateway serves /api and /mcp. Humans can read everything free.');
+    status('Could not reach CoinPay just now — humans read everything free; /api and /mcp take a CoinPay day pass.');
   } finally {
     btn?.setAttribute('aria-busy', 'false');
   }
